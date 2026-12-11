@@ -125,3 +125,38 @@ private:
         return true;
     }
 };
+
+//?! Practice:
+class Solution
+{
+public:
+    bool validPalindrome(string s)
+    {
+        int l = 0, r = s.size() - 1; // Two pointers from both ends
+
+        while (l < r)
+        {
+            if (s[l] != s[r]) // If characters mismatch, try deleting either character
+                return isPalindrome(s, l + 1, r) || isPalindrome(s, l, r - 1);
+
+            l++; // Move left pointer forward
+            r--; // Move right pointer backward
+        }
+
+        return true; // Already a palindrome
+    }
+
+    // Checks whether the substring between l and r is a palindrome
+    bool isPalindrome(const string &s, int l, int r)
+    {
+        while (l < r)
+        {
+            if (s[l] != s[r]) // Characters don't match
+                return false;
+
+            l++; // Move inward from the left
+            r--; // Move inward from the right
+        }
+        return true; // Substring is a palindrome
+    }
+};
